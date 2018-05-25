@@ -14,7 +14,7 @@ You can use your favourite parser, but you'll want to go for the fastest parser 
 Finding possible moves, requires you to implement an algorithm that can do that.
 Again, the faster you can do this, the more time you have to look ahead.
 
-3. Evaluation function
+## Evaluation function
 
 For each possible move, you need to evaluate the board. This can be as easy as counting the number of stones, but it can be very complex as well.
 
@@ -23,11 +23,22 @@ Simple evaluation function:
 ```
     private fun go() {
         val board = arrayOf(arrayOf(0, 0, 1),arrayOf(-1, -1, 1),arrayOf(0, 0, 1))
-        val score = eval(board, 1)
+        val scoreSimple = eval1(board, 1)
+        val scoreAdvanced = eval2(board, 1)
     }
 
-    private fun eval(board: Array<Array<Int>>, color: Int): Int {
+    private fun eval1(board: Array<Array<Int>>, color: Int): Int {
         return color * board.sumBy { it.sumBy { it } }
     }
 
+    private fun eval2(board: Array<Array<Int>>, color: Int): Int {
+        val stones = board.sumBy { it.sumBy { it } }
+        val corners = board.filter{ isCorner(it) }.sumBy { it.sumBy { it } }
+        val moves = board.filter{ isMyColor(color) }.sumBy { isValidMove(it, color) }
+        val opponentMoves = board.filter{ isMyColor(-1 * color) }.sumBy { isValidMove(it, -1 * color) }
+        return color * (1000 * corners) + (2 * stones) + (5 * moves) - (5 * opponentMoves)
+    }
+
 ```
+
+`eval1` is simple and fast. `eval2` takes more time, but might be able to steer away from unwanted situations.
