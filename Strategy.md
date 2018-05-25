@@ -2,7 +2,11 @@
 
 There are lots of ways to win.
 
-## Efficiency
+- Efficient bots, can look further ahead
+- Smart bots, are able to make good decissions
+- Random bots, will always have a change of winning
+
+## Efficient Bots
 
 1. Parsing
 
@@ -18,11 +22,11 @@ Again, the faster you can do this, the more time you have to look ahead.
 
 If you implement [Minimax](https://en.wikipedia.org/wiki/Minimax) or something similar, you are performing a lot of calculations. Many times, these calculations can be cached locally. E.g. if you have seen a board before, you can look up the corresponding evaluation score from a DB or from a Cache
 
-## Evaluation function
+## Smart Bots - Evaluation function
 
 For each possible move, you need to evaluate the board. This can be as easy as counting the number of stones, but it can be very complex as well.
 
-Simple evaluation function:
+Samples evaluation functions:
 
 ```
     private fun go() {
@@ -45,4 +49,4 @@ Simple evaluation function:
 
 ```
 
-`eval1` is simple and fast. `eval2` takes more time, but might be able to steer away from unwanted situations.
+`eval1` is simple and fast. `eval2` takes more time, but might be able to make "smarter" moves.
