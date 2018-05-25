@@ -29,13 +29,13 @@ A valid move is exactly this format: `"{\"row\":0, \"col\":0}"`
 **You have 8 seconds, to submit a valid move. This includes network time. **
 
 E.g. this whole flow needs to succeed in less than 8 seconds:
-- Referee writes to your moves node
-- Referee starts counting
-- Firebase will push updates to your Bot
-- Calculate the best move
-- Write your move to Firebase
-- Firebase will push your move to the Referee
-- Referee receives your move
+1. Referee writes to your moves node
+1. Referee starts counting
+1. Firebase will push updates to your Bot
+1. Calculate the best move
+1. Write your move to Firebase
+1. Firebase will push your move to the Referee
+1. Referee receives your move
 
 **No Authentication, so be careful **
 
