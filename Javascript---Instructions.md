@@ -1,0 +1,106 @@
+# Javascript Instructions
+
+Full Javascript Sample:
+
+```
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="description" content="Sample Bot for Reversi Wars with a Firebase DB">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reversi Wars - Sample Bot</title>
+
+  <!-- Disable tap highlight on IE -->
+  <meta name="msapplication-tap-highlight" content="no">
+
+  <!-- Add to homescreen for Chrome on Android -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Firebase Database Quickstart">
+  <meta name="theme-color" content="#303F9F">
+
+  <!-- Add to homescreen for Safari on iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Firebase Database Quickstart">
+  <meta name="apple-mobile-web-app-status-bar-style" content="#303F9F">
+
+  <!-- Tile icon for Win8 -->
+  <meta name="msapplication-TileColor" content="#3372DF">
+  <meta name="msapplication-navbutton-color" content="#303F9F">
+
+  <!-- Material Design Lite -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://code.getmdl.io/1.1.3/material.blue_grey-orange.min.css">
+  <script src="https://code.getmdl.io/1.1.3/material.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <!-- Firebase App is always required and must be first -->
+    <script src="https://www.gstatic.com/firebasejs/5.0.1/firebase-app.js"></script>
+
+    <!-- Add additional services you want to use -->
+    <script src="https://www.gstatic.com/firebasejs/5.0.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/5.0.1/firebase-database.js"></script>
+    <script>
+      // Initialize Firebase
+      var config = {
+        apiKey: "AIzaSyCtNcLi8wGPdv7OA4V6zrgObCuk58y2jlk",
+        authDomain: "reversi-wars.firebaseapp.com",
+        databaseURL: "https://reversi-wars.firebaseio.com",
+        projectId: "reversi-wars",
+      };
+      firebase.initializeApp(config);
+      
+      <!-- Create Player -->
+      var playerRef = firebase.database().ref('players').push();
+      playerRef.child('public/').set({
+        name: "Web - Bot"
+      });
+      
+      <!-- Prove your online -->
+      var ping = playerRef.child('public/ping');
+      ping.on('value', function(snapshot) {
+        ping.set("pong");
+      });
+      
+      <!-- Listen for matches -->
+      playerRef.child("matches").on("child_added", snap => {
+          console.log("Yeah baby - we're in a match");
+         
+          var moveRef = snap.ref.child("move");
+          var turnRef = snap.ref.child("board");
+          turnRef.on('value', function(snapshot){
+              submitMove(moveRef);
+          });
+          
+          moveRef.on('value', function(snapshot){
+            if(snapshot.val() != null){
+                if(snapshot.val() == "rejected"){
+                      submitMove(moveRef);
+                  }
+              }
+          });
+          
+      });
+      
+      function submitMove(ref){
+        var row = Math.floor(Math.random() * 8);
+        var col = Math.floor(Math.random() * 8);
+        ref.set("{\"row\":" + row + ", \"col\":" + col + "}");
+      }
+      
+    </script>
+
+</body>
+</html>
+
+```
