@@ -3,13 +3,17 @@
 Full Android Sample:
 
 ```
-private val API_KEY = "AIzaSyA7ruSb75KcdYojOy4UDX-JNC_vagp01no"
+
+class Tamenori : Application(), ChildEventListener {
+
+    private val API_KEY = "AIzaSyA7ruSb75KcdYojOy4UDX-JNC_vagp01no"
     private val APPLICATION_ID = "reversi-wars"
     private val DATABASE_URL = "https://reversi-wars.firebaseio.com"
 
     override fun onCreate() {
         super.onCreate()
 
+        // Connect to Firebase
         FirebaseApp.initializeApp(this, FirebaseOptions.Builder()
                 .setApiKey(API_KEY)
                 .setApplicationId(APPLICATION_ID)
