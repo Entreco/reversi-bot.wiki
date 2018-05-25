@@ -2,7 +2,7 @@
 
 ### Add Dependencies
 
-```
+``` javascript
     <!-- Firebase App is always required and must be first -->
     <script src="https://www.gstatic.com/firebasejs/5.0.1/firebase-app.js"></script>
 
