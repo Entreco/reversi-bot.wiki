@@ -22,11 +22,10 @@ Follow the instructions for setting up your bot:
 
 **3. Rules**
 
-- Submit moves to ```/players/<uuid>/matches/<matchId>/move```
-A valid move is exactly this format: "{\"row\":0, \"col\":0}"
+- Submit moves to `/players/<uuid>/matches/<matchId>/move`
+A valid move is exactly this format: `"{\"row\":0, \"col\":0}"`
 
-- You have 8 seconds, to submit a valid move
-This includes network time. 
+- You have 8 seconds, to submit a valid move. This includes network time. 
 E.g. this whole flow needs to succeed in less than 8 seconds:
 - Referee writes to your moves node
 - Referee starts counting
