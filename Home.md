@@ -1,0 +1,37 @@
+Welcome to the reversi-bot wiki!
+
+Using these samples, you can create your own Bot for Reversi/Othello.
+There is a Referee app, that uses Firebase to push the board to remote players.
+
+**1. Download Referee from PlayStore**
+
+https://play.google.com/store/apps/details?id=nl.altran.reversi.reversiwars
+
+You can run it on:
+- any device running Android 23 or higher
+- any simulator running Android 23 or higher
+
+Use it to test your bot, or (manually) play against your own bot
+
+**2. Create your own Bot**
+
+Follow the instructions for setting up your bot:
+- Android
+- iOS
+- Javascript
+
+**3. Rules**
+
+- Submit moves to `/players/<uuid>/matches/<matchId>/move`
+A valid move is exactly this format: "{\"row\":0, \"col\":0}"
+
+- You have 8 seconds, to submit a valid move
+This includes network time. 
+E.g. this whole flow needs to succeed in less than 8 seconds:
+- Referee writes to your moves node
+- Referee starts counting
+- Firebase will push updates to your Bot
+- Calculate the best move
+- Write your move to Firebase
+- Firebase will push your move to the Referee
+- Referee receives your move
