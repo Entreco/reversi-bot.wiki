@@ -3,6 +3,7 @@
 ### Add Pods
 
 `pod 'Firebase/Core'`
+
 `pod 'Firebase/Database'`
 
 ### Full iOS Sample
