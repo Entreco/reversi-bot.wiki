@@ -16,9 +16,9 @@ Use it to test your bot, or (manually) play against your own bot
 **2. Create your own Bot**
 
 Follow the instructions for setting up your bot:
-- Android
-- iOS
-- Javascript
+- [Android - Instructions](https://github.com/Entreco/reversi-bot/wiki/Android---Instructions)
+- [iOS - Instructions](https://github.com/Entreco/reversi-bot/wiki/iOS---Instructions)
+- [Javascript - Instructions](https://github.com/Entreco/reversi-bot/wiki/Javascript---Instructions)
 
 **3. Rules**
 
