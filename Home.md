@@ -5,7 +5,7 @@ There is a Referee app, that uses Firebase to push the board to remote players.
 
 **1. Download Referee from PlayStore**
 
-https://play.google.com/store/apps/details?id=nl.altran.reversi.reversiwars
+[Download Android App](https://play.google.com/store/apps/details?id=nl.altran.reversi.reversiwars)
 
 You can run it on:
 - any device running Android 23 or higher
