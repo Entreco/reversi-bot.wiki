@@ -22,7 +22,7 @@ Follow the instructions for setting up your bot:
 
 **3. Rules**
 
-- Submit moves to `/players/<uuid>/matches/<matchId>/move`
+- Submit moves to ```/players/<uuid>/matches/<matchId>/move```
 A valid move is exactly this format: "{\"row\":0, \"col\":0}"
 
 - You have 8 seconds, to submit a valid move
