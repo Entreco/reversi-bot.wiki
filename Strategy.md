@@ -22,7 +22,7 @@ Simple evaluation function:
 
 ```
     private fun go() {
-        val board = arrayOf(arrayOf(0, 0, 1, 1))
+        val board = arrayOf(arrayOf(0, 0, 1),arrayOf(-1, -1, 1),arrayOf(0, 0, 1))
         val score = eval(board, 1)
     }
 
