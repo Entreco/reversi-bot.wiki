@@ -1,9 +1,9 @@
-Welcome to the reversi-bot wiki!
+# Welcome to the reversi-bot wiki!
 
 Using these samples, you can create your own Bot for Reversi/Othello.
 There is a Referee app, that uses Firebase to push the board to remote players.
 
-**1. Download Referee from PlayStore**
+# 1. Download Referee from PlayStore
 
 [Download Android App](https://play.google.com/store/apps/details?id=nl.altran.reversi.reversiwars)
 
@@ -13,14 +13,14 @@ You can run it on:
 
 Use it to test your bot, or (manually) play against your own bot
 
-**2. Create your own Bot**
+# 2. Create your own Bot
 
 Follow the instructions for setting up your bot:
 - [Android - Instructions](https://github.com/Entreco/reversi-bot/wiki/Android---Instructions)
 - [iOS - Instructions](https://github.com/Entreco/reversi-bot/wiki/iOS---Instructions)
 - [Javascript - Instructions](https://github.com/Entreco/reversi-bot/wiki/Javascript---Instructions)
 
-**3. Rules**
+# 3. Rules
 
 ### Submit moves to `/players/<uuid>/matches/<matchId>/move`
 
