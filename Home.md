@@ -22,10 +22,12 @@ Follow the instructions for setting up your bot:
 
 **3. Rules**
 
-- Submit moves to `/players/<uuid>/matches/<matchId>/move`
+**Submit moves to `/players/<uuid>/matches/<matchId>/move`**
+
 A valid move is exactly this format: `"{\"row\":0, \"col\":0}"`
 
-- You have 8 seconds, to submit a valid move. This includes network time. 
+**You have 8 seconds, to submit a valid move. This includes network time. **
+
 E.g. this whole flow needs to succeed in less than 8 seconds:
 - Referee writes to your moves node
 - Referee starts counting
@@ -34,3 +36,10 @@ E.g. this whole flow needs to succeed in less than 8 seconds:
 - Write your move to Firebase
 - Firebase will push your move to the Referee
 - Referee receives your move
+
+**No Authentication, so be careful **
+
+To simplify the whole flow, authentication is disabled. E.g. **everyone has all rights**
+As a rule of Thumb, only write to nodes below your own player node:
+
+`https://reversi-wars.firebaseio.com/players/<your uuid>`
