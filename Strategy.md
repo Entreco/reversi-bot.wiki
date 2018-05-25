@@ -14,6 +14,10 @@ You can use your favourite parser, but you'll want to go for the fastest parser 
 Finding possible moves, requires you to implement an algorithm that can do that.
 Again, the faster you can do this, the more time you have to look ahead.
 
+3. Caching
+
+If you implement [Minimax](https://en.wikipedia.org/wiki/Minimax) or something similar, you are performing a lot of calculations. Many times, these calculations can be cached locally. E.g. if you have seen a board before, you can look up the corresponding evaluation score from a DB or from a Cache
+
 ## Evaluation function
 
 For each possible move, you need to evaluate the board. This can be as easy as counting the number of stones, but it can be very complex as well.
