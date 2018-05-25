@@ -22,11 +22,11 @@ Follow the instructions for setting up your bot:
 
 **3. Rules**
 
-**Submit moves to `/players/<uuid>/matches/<matchId>/move`**
+### Submit moves to `/players/<uuid>/matches/<matchId>/move`
 
 A valid move is exactly this format: `"{\"row\":0, \"col\":0}"`
 
-**You have 8 seconds, to submit a valid move. This includes network time. **
+### You have 8 seconds, to submit a valid move. This includes network time.
 
 E.g. this whole flow needs to succeed in less than 8 seconds:
 1. Referee writes to your moves node
@@ -37,7 +37,7 @@ E.g. this whole flow needs to succeed in less than 8 seconds:
 1. Firebase will push your move to the Referee
 1. Referee receives your move
 
-**No Authentication, so be careful **
+### No Authentication, so be careful
 
 To simplify the whole flow, authentication is disabled. E.g. **everyone has all rights**
 As a rule of Thumb, only write to nodes below your own player node:
